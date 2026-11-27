@@ -39,9 +39,14 @@ python -m src.plot --csv results/quick.csv --out results/quick_figures
 # 3. 본 실험: n = 25, 50, 100, 200 · 시드 50 · 시간 5회 중앙값
 python -m src.experiment
 python -m src.plot
+
+# 4. 설명용 그림 (지도 예시, 큐가 가장 길었던 순간의 모습)
+python -m src.illustrate
 ```
 
-본 실험은 참고 환경(클라우드 리눅스, Python 3.13)에서 약 2분, 보고서에 쓴 측정 환경(Windows 11 노트북, Python 3.12.10)에서 약 6분 30초 걸렸습니다. 실행 시간은 컴퓨터마다 다르므로 보고서의 시간 수치는 한 컴퓨터에서 한 번에 잰 값을 씁니다. 실행 환경은 `results/results_info.json`에 함께 저장됩니다.
+본 실험은 참고 환경(클라우드 리눅스, Python 3.13)에서 약 2분, 보고서에 쓴 측정 환경(Windows 11 노트북, Python 3.12.10)에서 약 2분 45초 걸렸습니다.
+
+노트북에서 시간을 잴 때는 충전기를 연결하고 전원 모드를 "최고의 성능"으로 둡니다. 균형 모드에서는 실험 도중 CPU 속도가 바뀌어(칸 하나 확장에 약 1.0µs ↔ 2.7µs) 크기·조건 사이의 시간 비교가 틀어졌습니다. 보고서의 시간 수치는 이 설정에 프로세스 우선순위 "높음"을 더해 잰 것입니다. 실행 시간은 컴퓨터마다 다르므로 보고서의 시간 수치는 한 컴퓨터에서 한 번에 잰 값을 씁니다. 실행 환경은 `results/results_info.json`에 함께 저장됩니다.
 
 ## 폴더 구조
 
@@ -52,8 +57,11 @@ src/
   validate.py     경로 검증과 알고리즘 간 교차 검사
   experiment.py   조건 × 크기 × 시드 반복, 시간 측정, CSV 저장
   plot.py         CSV → 요약표(summary.csv, summary.md)와 그래프
+  illustrate.py   설명용 그림 (지도 예시, 큐 모습). 측정이 아니라 설명용
 tests/
   test_algorithms.py
+docs/analysis_notes.md   해석 노트 (보고서 재료, 근거 수치)
+report/report_draft.html 보고서 초안 (브라우저에서 열어 PDF로 인쇄)
 results/          실험 결과 CSV와 그래프가 저장되는 곳 (--quick 결과는 커밋하지 않음)
 Dockerfile, compose.yml, .devcontainer/   컨테이너·Codespaces 실행 환경
 ```

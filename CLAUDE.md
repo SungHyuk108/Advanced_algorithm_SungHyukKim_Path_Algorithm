@@ -18,4 +18,7 @@ python -m unittest -v                       # 테스트
 python -m src.experiment --quick            # 빠른 점검
 python -m src.experiment                    # 본 실험 → results/results.csv
 python -m src.plot                          # 요약표와 그래프 → results/figures/
+python -m src.illustrate                    # 설명용 그림(지도 예시, 큐 모습) → results/figures/
 ```
+
+보고서 초안은 `report/report_draft.html`, 해석의 근거와 수치는 `docs/analysis_notes.md`에 있다. 보고서는 수식·구조 분석보다 응용과 다른 관점을 우선한다 (교수님 피드백, TODO.md).
