@@ -1,0 +1,11 @@
+{
+  "elapsed_s": 14.0,
+  "rows": 400,
+  "args": {
+    "sizes": "[50, 100]",
+    "seeds": "20",
+    "reps": "3",
+    "out": "results\\bonus\\bonus.csv",
+    "quick": "False"
+  }
+}
