@@ -6,6 +6,8 @@ __pycache__/
 results/quick.csv
 results/quick_info.json
 results/quick_figures/
+results/bonus/quick*
+results/bonus/quick_figures/
 
 # os / editor
 .DS_Store

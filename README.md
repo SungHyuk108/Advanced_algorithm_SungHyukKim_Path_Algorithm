@@ -42,6 +42,10 @@ python -m src.plot
 
 # 4. 설명용 그림 (지도 예시, 큐가 가장 길었던 순간의 모습)
 python -m src.illustrate
+
+# 5. 보너스 실험: 지형 다양화와 휴리스틱 비교 (약 15초, 아래 '보너스 실험' 참고)
+python -m src.bonus.run
+python -m src.bonus.figures
 ```
 
 본 실험은 참고 환경(클라우드 리눅스, Python 3.13)에서 약 2분, 보고서에 쓴 측정 환경(Windows 11 노트북, Python 3.12.10)에서 약 2분 45초 걸렸습니다.
@@ -58,6 +62,7 @@ src/
   experiment.py   조건 × 크기 × 시드 반복, 시간 측정, CSV 저장
   plot.py         CSV → 요약표(summary.csv, summary.md)와 그래프
   illustrate.py   설명용 그림 (지도 예시, 큐 모습). 측정이 아니라 설명용
+  bonus/          보너스 실험 (지형 다양화 · 휴리스틱 비교). 본 실험 코드와 분리
 tests/
   test_algorithms.py
 docs/analysis_notes.md   해석 노트 (보고서 재료, 근거 수치)
@@ -109,6 +114,19 @@ Dockerfile, compose.yml, .devcontainer/   컨테이너·Codespaces 실행 환경
 | `cost` / `steps` | 경로의 비용 합 / 경로 칸 수 (이동 횟수) |
 | `opt_cost` / `excess_pct` | 다익스트라가 찾은 최소 비용 / 최소 대비 초과율(%) |
 | `attempts` | 도달 가능한 지도가 나올 때까지 지도를 뽑은 횟수 |
+
+## 보너스 실험: 지형 다양화와 휴리스틱 비교
+
+교수님 피드백(11/27): 지형이 두 가지뿐이면 맨해튼 거리 힌트가 거의 정답이라 휴리스틱의 의미가 드러나지 않는다. 그래서 지형을 늘린 지도에서 힌트만 바꿔 A*를 비교했다 (`src/bonus/`, 본 실험 코드는 그대로).
+
+| 항목 | 내용 |
+|---|---|
+| 지도 | 본 실험 ③, 그리고 다양한 지형(도로 1 · 잔디 2 · 수풀 3 · 진흙 6 · 늪 10 · 벽, 가로·세로 도로 2줄씩) |
+| 크기 · 반복 | 50×50, 100×100 · 지도 20장 · 시간 3회 중앙값 |
+| 휴리스틱 | h = 0(다익스트라), 유클리드 × 가장 싼 지형, 맨해튼 × 가장 싼 지형, 맨해튼 × 가장 흔한 지형, 맨해튼 × 지형 평균 |
+| 결과 | `results/bonus/bonus.csv`, 그래프 `results/figures/bonus_heuristics.png`, `bonus_map.png` |
+
+힌트 값은 칸마다 미리 계산해 두어 다섯 가지의 칸당 비용이 같다. 최소 비용이 보장되는 힌트는 매 지도에서 다익스트라와 비용이 같은지 확인하고, 어긋나면 멈춘다.
 
 ## 결과 검증
 
