@@ -143,6 +143,18 @@ class RandomCrossCheck(unittest.TestCase):
         self.assertGreater(tested, 200)
 
 
+class IllustrationWatcher(unittest.TestCase):
+    """설명용 그림의 관찰용 탐색이 실험용 탐색과 같은 값을 내는지 (src/illustrate.py)."""
+
+    def test_watchers_match_experiment(self):
+        from src.illustrate import WATCHERS, check_same_as_experiment
+        for cond in ("empty", "walls", "walls_mud"):
+            for seed in range(3):
+                g = make_grid(30, cond, seed)
+                for name, watch in WATCHERS.items():
+                    check_same_as_experiment(g, name, watch(g))
+
+
 class MapGenerator(unittest.TestCase):
     def test_same_seed_same_map(self):
         a = make_grid(30, "walls_mud", seed=7)
