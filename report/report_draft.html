@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>격자 최소 비용 경로 탐색 보고서 초안</title>
+<title>격자 최소 비용 경로 탐색 보고서</title>
 <style>
 :root {
   --bg: #f4f3ef; --paper: #ffffff; --ink: #1d1c1a; --muted: #5d5952; --line: #dedad2;
@@ -44,12 +44,6 @@ ul, ol { margin: 0 0 10px; padding-left: 22px; }
 li { margin: 3px 0; }
 strong { font-weight: 700; }
 .todo { background: var(--todo-bg); color: var(--todo-ink); padding: 0 4px; border-radius: 3px; font-size: 13.5px; }
-/* 11/27 추가본: 교수님 피드백 반영 · 보너스 실험 (화면에서 보라색, 인쇄에서는 일반 본문) */
-.added { border-left: 4px solid #7c3aed; background: #f5f0ff; padding: 10px 14px; margin: 12px 0; border-radius: 0 6px 6px 0; }
-.added-tag { display: inline-block; background: #7c3aed; color: #fff; font-size: 11.5px; padding: 0 6px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; }
-.added-toc { color: #7c3aed; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .added { background: #2a2140; } }
-:root[data-theme="dark"] .added { background: #2a2140; }
 /* 검토 표시: 화면에서만 보이고 인쇄(PDF)에는 나오지 않음 */
 .flag { background: #fde2d0; color: #8a3200; padding: 0 5px; border-radius: 3px; font-size: 13px; }
 .hold { border: 2px dashed #e07a3a; border-radius: 8px; padding: 16px 20px; margin-top: 48px; }
@@ -70,16 +64,13 @@ figcaption b { color: var(--ink); }
 code { font-family: Consolas, "D2Coding", monospace; font-size: 13px; background: var(--tbl-head); padding: 0 4px; border-radius: 3px; }
 @media print {
   @page { size: A4; margin: 15mm 15mm; }
-  body { background: #fff; font-size: 10pt; line-height: 1.6; }
+  body { background: #fff; font-size: 11pt; line-height: 1.6; }
   /* 인쇄 분량을 줄이려고 그림은 폭 88%로 가운데 정렬 (제출 기준 5~20장) */
   figure img { width: 88%; margin: 0 auto; }
   figure { margin: 10px 0 12px; }
   h2 { margin-top: 26px; }
   .paper { border: 0; margin: 0; padding: 0; max-width: none; }
   .draft-banner, .flag, .hold { display: none; }
-  .added { border: 0; background: none; padding: 0; margin: 0; }
-  .added-tag { display: none; }
-  .added-toc { color: inherit; }
   h2 { break-after: avoid; page-break-after: avoid; }
   h3, h4 { break-after: avoid; page-break-after: avoid; }
   .cover { break-after: page; page-break-after: always; border-bottom: 0; padding-top: 120px; }
@@ -90,17 +81,13 @@ code { font-family: Consolas, "D2Coding", monospace; font-size: 13px; background
 <body>
 <div class="paper">
 
-<div class="draft-banner"><b>보고서 초안 (2026-11-24 수정)</b> · 노란 표시 <span class="todo">[작성 필요]</span>는 본인이 채우거나 확인할 곳입니다. 주황 표시 <span class="flag">[검토]</span>는 과하거나 확인이 필요해서 표시한 곳이고, 뺀 것과 남은 검토 거리는 맨 아래 "검토 메모"에 모아 두었습니다 (주황 표시와 검토 메모는 인쇄되지 않음). 브라우저 인쇄(PDF로 저장)를 쓰면 A4 형식으로 나오고, 이 안내 상자는 인쇄되지 않습니다. 해석 재료와 근거 수치는 <code>docs/analysis_notes.md</code>에 있습니다.</div>
-
 <div class="cover">
   <div class="course">고급알고리즘 · 개인프로젝트 "무엇이든 비교하기" · 최종 보고서</div>
   <h1>격자 지도 최소 비용 경로 탐색<br>BFS · 다익스트라 · A* 비교</h1>
-  <div class="sub">"A*가 언제나 더 빠른가?" — 지형 비용이 달라질 때 세 알고리즘이 보이는 수고, 품질, 시간</div>
   <table>
-    <tr><td>학번</td><td><span class="todo">[작성 필요]</span></td></tr>
-    <tr><td>이름</td><td><span class="todo">[작성 필요]</span></td></tr>
+    <tr><td>학번</td><td>2026193020</td></tr>
+    <tr><td>이름</td><td>김성혁</td></tr>
     <tr><td>저장소</td><td><a href="https://github.com/SungHyuk108/Advanced_algorithm_SungHyukKim_Path_Algorithm">https://github.com/SungHyuk108/Advanced_algorithm_SungHyukKim_Path_Algorithm</a></td></tr>
-    <tr><td>제출일</td><td>2026-12-13</td></tr>
   </table>
 </div>
 
@@ -111,7 +98,7 @@ code { font-family: Consolas, "D2Coding", monospace; font-size: 13px; background
   <li>실험 결과</li>
   <li>해석: 왜 이런 결과가 나왔는가</li>
   <li>장단점 정리와 문제의 답</li>
-  <li class="added-toc">보너스 실험: 지형을 다양화하고 휴리스틱을 바꿔 보면</li>
+  <li>추가 실험: 지형을 다양화하고 휴리스틱을 바꿔 보면</li>
   <li>발전 방향과 한계</li>
   <li>참고 자료와 AI 사용 내역</li>
 </ol>
